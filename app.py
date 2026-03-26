@@ -264,24 +264,6 @@ col_title, col_fork = st.columns([3, 1])
 with col_title:
     st.markdown("# 🛒 Lulu UAE Retail — Analytics Dashboard")
     st.caption(f"Showing **{len(df):,}** of {len(df_raw):,} records after filters")
-with col_fork:
-    st.markdown(f"""
-    <div style="background:linear-gradient(135deg,#004d40,#00897b);color:white;padding:14px 18px;
-    border-radius:12px;text-align:center;margin-top:10px;">
-      <div style="font-size:13px;margin-bottom:6px;">Like this dashboard?</div>
-      <a href="{GITHUB_FORK_URL}" target="_blank"
-         style="background:white;color:#004d40;padding:7px 14px;border-radius:7px;
-                font-weight:700;text-decoration:none;font-size:13px;display:inline-block;margin-bottom:6px;">
-          🍴 Fork on GitHub
-      </a><br>
-      <a href="{GITHUB_PROFILE_URL}" target="_blank"
-         style="background:rgba(255,255,255,0.2);color:white;padding:5px 14px;border-radius:7px;
-                font-weight:600;text-decoration:none;font-size:12px;display:inline-block;">
-          👤 View Profile
-      </a>
-    </div>""", unsafe_allow_html=True)
-
-st.markdown("---")
 
 # ─────────────────────────────────────────────
 # TABS
@@ -634,10 +616,9 @@ st.markdown(f"""
 <div style="text-align:center;color:#607d8b;font-size:13px;padding:10px 0;">
   Built with ❤️ using Streamlit &nbsp;|&nbsp;
   Lulu UAE Retail Dataset &nbsp;|&nbsp;
-  <a href="{GITHUB_REPO_URL}" target="_blank" style="color:#00796b;font-weight:600;">⭐ Star on GitHub</a>
+  <a href="{GITHUB_REPO_URL}" target="_blank" style="color:#00796b;font-weight:600;">Star on GitHub</a>
   &nbsp;|&nbsp;
-  <a href="{GITHUB_FORK_URL}" target="_blank" style="color:#00796b;font-weight:600;">🍴 Fork this Dashboard</a>
+  <a href="{GITHUB_FORK_URL}" target="_blank" style="color:#00796b;font-weight:600;">Fork this Dashboard</a>
   &nbsp;|&nbsp;
-  <a href="{GITHUB_PROFILE_URL}" target="_blank" style="color:#00796b;font-weight:600;">👤 GitHub Profile</a>
 </div>
 """, unsafe_allow_html=True)
