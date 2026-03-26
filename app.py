@@ -27,13 +27,21 @@ st.markdown("""
   .main { background-color: #f0f7f4; }
 
   /* ── Sidebar ── */
-  section[data-testid="stSidebar"] {
+  [data-theme="dark"] section[data-testid="stSidebar"] {
       background: linear-gradient(180deg, #004d40 0%, #00796b 60%, #009688 100%);
       color: white;
   }
-  section[data-testid="stSidebar"] * { color: white !important; }
-  section[data-testid="stSidebar"] .stSelectbox label,
-  section[data-testid="stSidebar"] .stMultiselect label { color: #b2dfdb !important; font-weight:600; }
+  [data-theme="dark"] section[data-testid="stSidebar"] * { color: white !important; }
+  [data-theme="dark"] section[data-testid="stSidebar"] .stSelectbox label,
+  [data-theme="dark"] section[data-testid="stSidebar"] .stMultiselect label { color: #b2dfdb !important; font-weight:600; }
+
+  [data-theme="light"] section[data-testid="stSidebar"] {
+      background: linear-gradient(180deg, #004d40 0%, #00796b 60%, #009688 100%);
+      color: #004d40;
+  }
+  [data-theme="light"] section[data-testid="stSidebar"] * { color: #004d40 !important; }
+  [data-theme="light"] section[data-testid="stSidebar"] .stSelectbox label,
+  [data-theme="light"] section[data-testid="stSidebar"] .stMultiselect label { color: #00796b !important; font-weight:600; }
 
   /* ── KPI Cards ── */
   .kpi-card {
@@ -65,10 +73,10 @@ st.markdown("""
   button[data-baseweb="tab"] {
       font-size: 14px !important;
       font-weight: 600 !important;
-      color: #00ff91 !important;
+      color: #007004 !important;
   }
   button[data-baseweb="tab"][aria-selected="true"] {
-      color: #00ff91 !important;
+      color: #007004 !important;
       border-bottom: 3px solid #00796b !important;
   }
 
@@ -106,7 +114,7 @@ st.markdown("""
 TEAL_PALETTE = [
     "#004d40","#00695c","#00796b","#00897b",
     "#009688","#26a69a","#4db6ac","#80cbc4",
-    "#b2dfdb","#e0f2f1"
+    "#b2dfdb","#e0f2e1"
 ]
 
 def teal_fig(fig):
