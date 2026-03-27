@@ -117,17 +117,102 @@ TEAL_PALETTE = [
     "#b2dfdb","#e0f2e1"
 ]
 
+def get_theme_colors():
+    """Detect Streamlit theme and return appropriate colors"""
+    try:
+        # Try to detect dark mode from config or session state
+        if hasattr(st, 'config') and st.config.theme.base == "dark":
+            return {
+                'text': '#e0e0e0',
+                'title': '#80cbc4',
+                'bg': 'rgba(20,20,20,0)',
+                'plot_bg': 'rgba(40,40,40,0.3)',
+                'grid': 'rgba(100,100,100,0.2)',
+                'line': 'rgba(100,100,100,0.3)',
+                'legend_bg': 'rgba(30,30,30,0.9)',
+                'legend_border': '#00796b',
+            }
+    except:
+        pass
+    
+    # Default light mode
+    return {
+        'text': '#37474f',
+        'title': '#004d40',
+        'bg': 'white',
+        'plot_bg': '#f0f7f4',
+        'grid': '#e0f2f1',
+        'line': '#b2dfdb',
+        'legend_bg': 'white',
+        'legend_border': '#b2dfdb',
+    }
+
 def teal_fig(fig):
+    """
+    Apply theme-aware teal styling to Plotly figures with optimal text colors.
+    
+    Handles:
+    - Dark mode detection
+    - All text elements (titles, axes, legends, labels, annotations)
+    - Data label visibility
+    - Hover text contrast
+    """
+    colors = get_theme_colors()
+    
     fig.update_layout(
-        paper_bgcolor="white",
-        plot_bgcolor="#f0f7f4",
-        font=dict(family="Segoe UI", color="#37474f"),
-        title_font=dict(size=15, color="#004d40", family="Segoe UI"),
-        legend=dict(bgcolor="white", bordercolor="#b2dfdb", borderwidth=1),
+        paper_bgcolor=colors['bg'],
+        plot_bgcolor=colors['plot_bg'],
+        
+        font=dict(
+            family="Segoe UI",
+            color=colors['text'],
+            size=12
+        ),
+        
+        title_font=dict(
+            size=15,
+            color=colors['title'],
+            family="Segoe UI"
+        ),
+        
+        legend=dict(
+            bgcolor=colors['legend_bg'],
+            bordercolor=colors['legend_border'],
+            borderwidth=1,
+            font=dict(color=colors['text'], size=11)
+        ),
+        
         margin=dict(t=50, l=10, r=10, b=10),
+        hovermode='closest',
     )
-    fig.update_xaxes(gridcolor="#e0f2f1", linecolor="#b2dfdb")
-    fig.update_yaxes(gridcolor="#e0f2f1", linecolor="#b2dfdb")
+    
+    fig.update_xaxes(
+        gridcolor=colors['grid'],
+        linecolor=colors['line'],
+        tickfont=dict(color=colors['text'], size=11),
+        title_font=dict(color=colors['text'], size=12)
+    )
+    
+    fig.update_yaxes(
+        gridcolor=colors['grid'],
+        linecolor=colors['line'],
+        tickfont=dict(color=colors['text'], size=11),
+        title_font=dict(color=colors['text'], size=12)
+    )
+    
+    # Update all text labels and annotations for visibility
+    if fig.data:
+        fig.update_traces(
+            textfont=dict(color=colors['text'], size=11),
+            selector=dict(type=['bar', 'scatter', 'scatter3d', 'scattergl'])
+        )
+        
+        # For pie/donut charts - ensure label text is visible
+        fig.update_traces(
+            textfont=dict(color=colors['text'], size=11),
+            selector=dict(type=['pie', 'sunburst', 'treemap'])
+        )
+    
     return fig
 
 # ─────────────────────────────────────────────
@@ -381,9 +466,8 @@ with tab2:
         hoverongaps=False
     ))
     fig_heat.update_layout(title="Revenue Heatmap: Day of Week × Hour of Day",
-                           xaxis_title="Hour of Day", yaxis_title="Day of Week",
-                           paper_bgcolor="white", font=dict(family="Segoe UI"))
-    st.plotly_chart(fig_heat, use_container_width=True)
+                           xaxis_title="Hour of Day", yaxis_title="Day of Week")
+    st.plotly_chart(teal_fig(fig_heat), use_container_width=True)
 
     rr1, rr2 = st.columns(2)
     with rr1:
@@ -583,9 +667,8 @@ with tab6:
         hoverongaps=False
     ))
     fig_corr.update_layout(title="Correlation Heatmap — All Numeric Features",
-                           paper_bgcolor="white", font=dict(family="Segoe UI"),
-                           height=550, margin=dict(t=50,l=10,r=10,b=10))
-    st.plotly_chart(fig_corr, use_container_width=True)
+                           height=550)
+    st.plotly_chart(teal_fig(fig_corr), use_container_width=True)
 
     st.markdown('<div class="section-header">📊 Scatter Matrix (Key Metrics)</div>', unsafe_allow_html=True)
     scat_cols = ["line_value_aed","discount_aed","quantity","basket_size_items","age"]
@@ -611,10 +694,8 @@ with tab6:
         colorscale=[[0,"#e0f2f1"],[0.5,"#26a69a"],[1,"#004d40"]],
         text=np.round(pivot2.values/1000,1), texttemplate="%{text}K",
     ))
-    fig_p2.update_layout(title="Revenue (AED thousands): Department × City",
-                         paper_bgcolor="white", font=dict(family="Segoe UI"),
-                         margin=dict(t=50,l=10,r=10,b=10))
-    st.plotly_chart(fig_p2, use_container_width=True)
+    fig_p2.update_layout(title="Revenue (AED thousands): Department × City")
+    st.plotly_chart(teal_fig(fig_p2), use_container_width=True)
 
 # ─────────────────────────────────────────────
 # FOOTER
